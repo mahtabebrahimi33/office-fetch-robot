@@ -32,28 +32,28 @@ def generate_launch_description():
         ),
 
         Node(
-            package='aruco_localization',
+            package='occupancy_mapping',
             executable='occupancy_mapper',
             output='screen',
             parameters=[{'use_sim_time': True}],
         ),
 
         Node(
-            package='aruco_localization',
+            package='path_planning',
             executable='path_planner',
             output='screen',
             parameters=[{'use_sim_time': True}],
         ),
 
         Node(
-            package='aruco_localization',
+            package='robot_control',
             executable='pure_pursuit',
             output='screen',
             parameters=[{'use_sim_time': True}],
         ),
 
         Node(
-            package='aruco_localization',
+            package='search_strategy',
             executable='search_controller',
             output='screen',
             parameters=[{'use_sim_time': True}],

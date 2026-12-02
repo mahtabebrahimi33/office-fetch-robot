@@ -23,6 +23,18 @@ The current object retrieval objective is to navigate to find a requested object
 
 These descriptions reflect the current code review and should not be interpreted as a claim of fully validated end-to-end performance.
 
+## ROS 2 package architecture
+
+| Package | Responsibility |
+|---|---|
+| `aruco_localization` | ArUco marker detection and EKF localization |
+| `occupancy_mapping` | LiDAR occupancy grid mapping |
+| `path_planning` | A* path planning |
+| `robot_control` | Lookahead waypoint tracking and velocity control |
+| `search_strategy` | Reachability analysis and zigzag search |
+| `object_detection` | Color segmentation and shape classification |
+| `office_robot_bringup` | Application launch configuration |
+
 ## Technology
 
 - ROS 2 Jazzy
@@ -47,9 +59,25 @@ They have so far been spawned and repositioned manually using Gazebo services in
 
 The object detection catalog also defines a green cup target, but a corresponding SDF test model has not yet been identified.
 
-## Launching the current application
+## Building and launching the application
 
-The two application packages build successfully with ROS 2 Jazzy. The application has also been launched alongside the university office simulation, with selected ROS topics and transforms verified. Full end-to-end search evaluation is still in progress.
+The application is organized into seven ROS 2 packages. All seven packages have built successfully, and their executable registrations and launch-file discovery have been verified. The full workspace builds successfully with ROS 2 Jazzy. A runtime regression test after the package reorganization is still pending.
+
+Build the application with ROS 2 Jazzy:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ~/office-fetch-robot
+colcon build --symlink-install
+source install/setup.bash
+```
+
+Start the university simulation separately, then launch the application with the marker CSV path:
+
+```bash
+ros2 launch office_robot_bringup office_robot.launch.py \
+  marker_csv_path:=/absolute/path/to/aruco_marker_corners_world.csv
+```
 
 The application launch file starts seven nodes: ArUco detector, EKF localizer, occupancy mapper, A* path planner, lookahead waypoint controller, search controller, and color detector.
 
@@ -61,10 +89,12 @@ The public portfolio repository is being prepared as a clean selection of the pr
 
 ## Development roadmap
 
-- [ ] Prepare a clean, self-contained selection of the project's ROS 2 application packages.
+- [x] Separate the robot application packages from the university simulation framework.
 - [ ] Remove machine-specific absolute paths and move configuration into package-share/config locations.
-- [ ] Review package dependencies, entry points, and launch integration.
-- [ ] Integrate the search controller into a complete application launch workflow.
+- [x] Create seven ROS 2 packages, register their executables, and configure the bringup launch file.
+- [x] Include the search controller and object detector in the bringup launch configuration.
+- [x] Run a full-workspace build with ROS 2 Jazzy.
+- [ ] Run a runtime regression test after package reorganization.
 - [ ] Add repeatable Gazebo object spawning and reset scripts for benchmarking.
 - [ ] Separate benchmark ground truth from all robot-facing topics and search inputs.
 - [ ] Add reproducible setup instructions, screenshots, and a demonstration video.
