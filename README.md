@@ -49,9 +49,11 @@ The object detection catalog also defines a green cup target, but a correspondin
 
 ## Launching the current application
 
-The simulation and the application nodes are launched separately in the current development workspace. The exact build, environment, and simulation configuration steps will be documented after the repository's package structure and dependencies have been reviewed.
+The two application packages build successfully with ROS 2 Jazzy. The application has also been launched alongside the university office simulation, with selected ROS topics and transforms verified. Full end-to-end search evaluation is still in progress.
 
-The application launch file currently starts the ArUco detector, EKF localizer, occupancy mapper, A* planner, lookahead controller, and color detector. The search controller is registered as a separate executable and is not included in that launch file yet.
+The application launch file starts seven nodes: ArUco detector, EKF localizer, occupancy mapper, A* path planner, lookahead waypoint controller, search controller, and color detector.
+
+The Gazebo simulation framework is an external dependency and is not included in this repository.
 
 ## Repository contents
 
